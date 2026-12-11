@@ -33,21 +33,6 @@
               :class="{ active: currentView === 'bar' }"
               @click="switchView('bar')"
             >▤ {{ trans.barChart }}</button>
-            <button
-              class="toggle-btn"
-              :class="{ active: currentView === 'ring' }"
-              @click="switchView('ring')"
-            >◌ {{ trans.ringChart }}</button>
-            <button
-              class="toggle-btn"
-              :class="{ active: currentView === 'table' }"
-              @click="switchView('table')"
-            >≡ {{ trans.table }}</button>
-            <button
-              class="toggle-btn"
-              :class="{ active: currentView === 'map' }"
-              @click="switchView('map')"
-            >◉ {{ trans.map }}</button>
           </div>
         </div>
       </div>
@@ -1301,12 +1286,9 @@ onMounted(async () => {
   loadFinanceRates()
 
   await loadDashboardConfig()
-  const rawSavedView = localStorage.getItem(STORAGE.VIEW_PREFERENCE)
-  const savedView = normalizeDashboardView(rawSavedView, sysConfig.value.display_mode)
-  currentView.value = savedView
-  if (rawSavedView && rawSavedView !== savedView) {
-    localStorage.setItem(STORAGE.VIEW_PREFERENCE, savedView)
-  }
+  // 锁定视图：始终使用条形卡片，不再读取旧的视图偏好
+  currentView.value = 'bar'
+  localStorage.setItem(STORAGE.VIEW_PREFERENCE, 'bar')
   await refreshData()
   await nextTick()
   scheduleFilterMeasurement()
